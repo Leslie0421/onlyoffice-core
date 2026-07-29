@@ -363,7 +363,11 @@ extern int g_nCurFormatVersion;
 		SnapToGrid = 46,
 		Bidi = 47,
 		Spacing_AfterLines = 48,
-		Spacing_BeforeLines = 49
+		Spacing_BeforeLines = 49,
+		Kinsoku = 50,
+		OverflowPunct = 51,
+		AutoSpaceDE = 52,
+		AutoSpaceDN = 53
 	};}
 	namespace c_oSerProp_rPrType{enum c_oSerProp_rPrType
 	{

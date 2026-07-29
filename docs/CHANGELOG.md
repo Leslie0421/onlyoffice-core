@@ -2,6 +2,24 @@
 
 用于记录需要跨对话继续维护的关键改动。后续更新时按日期追加，重点写清文件、原因和跨仓库依赖。
 
+## 2026-07-29：完成四个东亚段落属性的 Editor.bin 双向传输
+
+- `OOXML/Binary/Document/BinWriter/BinReaderWriterDefines.h`
+  - 在段落属性协议尾部追加 `Kinsoku = 50`、`OverflowPunct = 51`、`AutoSpaceDE = 52`、`AutoSpaceDN = 53`，不改写既有编号。
+- `OOXML/Binary/Document/BinWriter/BinaryWriterD.cpp`、`BinReader/BinaryReaderD.cpp`
+  - DOCX 转 Editor.bin 时写入四个属性；Editor.bin 转 DOCX 时恢复到 `CParagraphProperty`。
+  - 保留属性缺失、显式 `true` 和显式 `false`，并覆盖普通段落、样式、编号级别和修订属性共用的 `Write_pPr` / `ReadContent` 路径。
+
+### 验证状态
+
+- 与 `../sdkjs` 的协议编号 50–53 对齐。
+- `git diff --check` 通过；sdkjs 侧 Editor.bin 定向往返测试和 `compile-word` 通过。
+- Microsoft Word/WPS DOCX 实体样本往返仍属于后续兼容验收。
+
+### 跨项目依赖
+
+- 对应 sdkjs S2 属性模型位于 `../sdkjs`；`../web-apps` W2 本阶段未开放。
+
 ## 2026-07-29：建立东亚精细排版实施计划
 
 - 新增 `docs/EAST_ASIAN_TYPOGRAPHY_IMPLEMENTATION_PLAN.md`。

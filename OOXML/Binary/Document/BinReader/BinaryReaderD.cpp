@@ -1060,6 +1060,26 @@ int Binary_pPrReader::ReadContent(BYTE type, long length, void* poResult)
 		pPPr->m_oBidi.Init();
 		pPPr->m_oBidi->m_oVal.FromBool(m_oBufferedStream.GetBool());
 	}break;
+	case c_oSerProp_pPrType::Kinsoku:
+	{
+		pPPr->m_oKinsoku.Init();
+		pPPr->m_oKinsoku->m_oVal.FromBool(m_oBufferedStream.GetBool());
+	}break;
+	case c_oSerProp_pPrType::OverflowPunct:
+	{
+		pPPr->m_oOverflowPunct.Init();
+		pPPr->m_oOverflowPunct->m_oVal.FromBool(m_oBufferedStream.GetBool());
+	}break;
+	case c_oSerProp_pPrType::AutoSpaceDE:
+	{
+		pPPr->m_oAutoSpaceDE.Init();
+		pPPr->m_oAutoSpaceDE->m_oVal.FromBool(m_oBufferedStream.GetBool());
+	}break;
+	case c_oSerProp_pPrType::AutoSpaceDN:
+	{
+		pPPr->m_oAutoSpaceDN.Init();
+		pPPr->m_oAutoSpaceDN->m_oVal.FromBool(m_oBufferedStream.GetBool());
+	}break;
 	default:
 		res = c_oSerConstants::ReadUnknown;
 		break;

@@ -36,6 +36,8 @@
 
 ### C1：四个段落属性的双向二进制传输
 
+实现状态：代码完成（2026-07-29），待 Microsoft Word/WPS DOCX 样本往返验收。
+
 - 在 `c_oSerProp_pPrType` 尾部追加四个字段，避免破坏旧二进制兼容性。
 - `Binary_pPrWriter::Write_pPr` 写入四个布尔值。
 - `Binary_pPrReader::ReadContent` 从编辑器二进制恢复到 `CParagraphProperty`。
