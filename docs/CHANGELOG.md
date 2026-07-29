@@ -2,6 +2,25 @@
 
 用于记录需要跨对话继续维护的关键改动。后续更新时按日期追加，重点写清文件、原因和跨仓库依赖。
 
+## 2026-07-29：完成文档网格与字体槽位现有能力静态审查
+
+- C2 文档网格和 `snapToGrid`
+  - `SectionProperty.cpp` 已双向解析/输出 `w:docGrid`；`BinaryWriterD.cpp`、`BinaryReaderD.cpp` 已双向传递类型、带符号 `charSpace` 和 `linePitch`。
+  - Editor.bin 编号静态确认：`secPr.docGrid=14`，子项 `Type=0`、`CharSpace=1`、`LinePitch=2`；段落 `SnapToGrid=46`、Run `SnapToGrid=45`，与 sdkjs S6 一致。
+  - settings flags2 已双向保留 `adjustLineHeightInTable` bit 2 和 `doNotSnapToGridInCell` bit 10；sdkjs 已补齐此前缺少的 bit 2 保留链路。
+- C3 字体槽位
+  - `RunProperty`、二进制读写现有代码已覆盖 `ascii`、`hAnsi`、`eastAsia`、`cs` 及四个 theme 槽，同时独立保留 `hint` 和 `w:lang` 的 `val/bidi/eastAsia`。
+  - 未发现需要新增格式或协议编号的缺口，因此本轮不做无证据的 C++ 改动。
+
+### 验证状态
+
+- 静态检查确认 OOXML 与 Editor.bin 正反分支成对存在，协议常量与 `../sdkjs` 一致；core 工作树未引入代码改动。
+- 当前部署条件需要在 Windows 主机的 Ubuntu 虚拟机中使用官方 build-tools，尚未执行 C++ 编译和转换测试；Microsoft Word/WPS 多节网格、表格兼容位及四字体槽实体样本往返仍待集中验收。
+
+### 跨项目依赖
+
+- `../sdkjs` S6 提交 `999d1c9f75`，表格兼容位修复 `c13115cc29`；`../web-apps` W3 提交 `dd43e07758`。
+
 ## 2026-07-29：完成四个东亚段落属性的 Editor.bin 双向传输
 
 - `OOXML/Binary/Document/BinWriter/BinReaderWriterDefines.h`

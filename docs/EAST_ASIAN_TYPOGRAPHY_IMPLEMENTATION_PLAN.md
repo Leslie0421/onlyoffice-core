@@ -47,6 +47,8 @@
 
 ### C2：文档网格和 snapToGrid 双向传输
 
+实现状态：现有代码静态审查确认完整（2026-07-29），待 Windows/Ubuntu 官方 build-tools 编译和 Microsoft Word/WPS 多节样本往返验收。
+
 - 对齐 core 与 `sdkjs` 的 `secPr.docGrid`、`DocGrid.Type/CharSpace/LinePitch` 协议。
 - 检查 Editor.bin → DOCX 的反向读取分支；缺失时补齐。
 - 验证节属性复制、连续分节和下一页分节后的数值不串节。
@@ -56,6 +58,8 @@
 验收：多节文档往返后，各节 `w:docGrid` 与原始文档一致，表格兼容设置不丢失。
 
 ### C3：字体槽位兼容性加固
+
+实现状态：现有代码静态审查确认完整（2026-07-29），待 Windows/Ubuntu 官方 build-tools 编译和 Microsoft Word/WPS 字体槽样本往返验收。
 
 - 验证 `ascii`、`hAnsi`、`eastAsia`、`cs` 及其 theme 变体的往返。
 - 验证 `w:hint` 和语言属性不会因单独修改某个字体槽位而被错误清除。
