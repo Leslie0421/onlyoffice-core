@@ -1110,8 +1110,8 @@ void Binary_pPrWriter::Write_pPr(const OOX::Logic::CParagraphProperty& pPr)
 			case SimpleTypes::jcEnd:
 			case SimpleTypes::jcRight: m_oBcw.m_oStream.WriteBYTE(align_Right);break;
 			case SimpleTypes::jcBoth:
-			case SimpleTypes::jcThaiDistribute:
-			case SimpleTypes::jcDistribute: m_oBcw.m_oStream.WriteBYTE(align_Justify);break;
+			case SimpleTypes::jcThaiDistribute: m_oBcw.m_oStream.WriteBYTE(align_Justify);break;
+			case SimpleTypes::jcDistribute: m_oBcw.m_oStream.WriteBYTE(align_Distributed);break;
 			default: m_oBcw.m_oStream.WriteBYTE(align_Left);break;
 			}
 		}
@@ -10224,4 +10224,3 @@ void BinaryFileWriter::ParagraphAddBreak(OOX::Logic::CParagraph* pParagraph)
 }
 
 }
-
